@@ -1,0 +1,152 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:#0f172a;
+}
+
+/* Animated Background */
+
+.background::before,
+.background::after{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    filter:blur(100px);
+}
+
+.background::before{
+    background:#38bdf8;
+    top:-120px;
+    left:-120px;
+    animation:blob1 8s infinite alternate;
+}
+
+.background::after{
+    background:#8b5cf6;
+    bottom:-120px;
+    right:-120px;
+    animation:blob2 10s infinite alternate;
+}
+
+/* Card */
+
+.contact-card{
+    width:450px;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.15);
+    color:white;
+    animation:cardShow 1.2s ease;
+}
+
+.contact-card h1{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.contact-card p{
+    text-align:center;
+    color:#cbd5e1;
+    margin-bottom:30px;
+}
+
+/* Inputs */
+
+.input-box{
+    position:relative;
+    margin-bottom:25px;
+}
+
+.input-box input,
+.input-box textarea{
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+}
+
+.input-box label{
+    position:absolute;
+    left:15px;
+    top:15px;
+    color:#cbd5e1;
+    pointer-events:none;
+    transition:.4s;
+}
+
+.input-box input:focus~label,
+.input-box input:valid~label,
+.input-box textarea:focus~label,
+.input-box textarea:valid~label{
+    top:-12px;
+    left:10px;
+    font-size:12px;
+    color:#38bdf8;
+}
+
+/* Button */
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:30px;
+    background:#38bdf8;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.4s;
+}
+
+button:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 30px rgba(56,189,248,.4);
+}
+
+/* Animations */
+
+@keyframes cardShow{
+    from{
+        opacity:0;
+        transform:translateY(60px) scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+@keyframes blob1{
+    0%{
+        transform:translate(0,0);
+    }
+    100%{
+        transform:translate(250px,150px);
+    }
+}
+
+@keyframes blob2{
+    0%{
+        transform:translate(0,0);
+    }
+    100%{
+        transform:translate(-250px,-150px);
+    }
+}
